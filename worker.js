@@ -4,7 +4,7 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v7 lista en línea)");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v8)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
     if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
       return new Response("Origen no permitido", { status: 403 });
@@ -168,8 +168,14 @@ export class Room {
     for (const w of this.state.getWebSockets()) if (w !== except) { try { w.send(s); } catch {} }
   }
   count(except) {
-    const list = this.state.getWebSockets().filter(w => w !== except).map(w => w.deserializeAttachment()).filter(Boolean)
-      .map(a => ({ name: a.name, cid: a.cid }));
+    // Una persona cuenta una sola vez aunque tenga conexiones viejas abiertas (se agrupa por uid).
+    const seen = new Map();
+    for (const w of this.state.getWebSockets()) {
+      if (w === except) continue;
+      const a = w.deserializeAttachment();
+      if (a) seen.set(a.uid || a.cid, { name: a.name, cid: a.cid });
+    }
+    const list = [...seen.values()];
     this.broadcast({ t: "n", n: list.length, list }, except);
   }
 }
