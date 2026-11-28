@@ -4,7 +4,7 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v6 videollamada)");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v7 lista en línea)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
     if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
       return new Response("Origen no permitido", { status: 403 });
@@ -159,7 +159,7 @@ export class Room {
     const a = ws.deserializeAttachment();
     if (a && a.call) this.callBroadcast({ t: "call-left", cid: a.cid }, ws);
     try { ws.close(); } catch {}
-    this.count();
+    this.count(ws);
   }
   webSocketError(ws) { this.webSocketClose(ws); }
 
@@ -167,8 +167,9 @@ export class Room {
     const s = JSON.stringify(obj);
     for (const w of this.state.getWebSockets()) if (w !== except) { try { w.send(s); } catch {} }
   }
-  count() {
-    const n = this.state.getWebSockets().filter(w => w.deserializeAttachment()).length;
-    this.broadcast({ t: "n", n });
+  count(except) {
+    const list = this.state.getWebSockets().filter(w => w !== except).map(w => w.deserializeAttachment()).filter(Boolean)
+      .map(a => ({ name: a.name, cid: a.cid }));
+    this.broadcast({ t: "n", n: list.length, list }, except);
   }
 }
