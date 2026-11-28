@@ -6,7 +6,8 @@ compatibility_date = "2024-11-01"
 directory = "./public"
 
 [vars]
-ALLOWED_ORIGIN = "https://lc-sala-de-chat.paragugliar.workers.dev,https://luischarlii.github.io/saladechat.html"
+ALLOWED_ORIGIN = "https://lc-sala-de-chat.paragugliar.workers.dev,https://luischarlii.github.io"
+
 [[durable_objects.bindings]]
 name = "ROOM"
 class_name = "Room"
@@ -14,3 +15,11 @@ class_name = "Room"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room"]
+
+[[durable_objects.bindings]]
+name = "REG"
+class_name = "Registry"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Registry"]
