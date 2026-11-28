@@ -4,9 +4,11 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v8)");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v9)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
-    if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
+    // ALLOWED_ORIGIN admite varios sitios separados por coma. Si está vacía, acepta cualquiera.
+    const okOrigins = (env.ALLOWED_ORIGIN || "").split(",").map(x => x.trim()).filter(Boolean);
+    if (okOrigins.length && !okOrigins.includes(req.headers.get("Origin") || ""))
       return new Response("Origen no permitido", { status: 403 });
     const room = (url.searchParams.get("room") || "general").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "general";
     return env.ROOM.get(env.ROOM.idFromName(room)).fetch(req);
