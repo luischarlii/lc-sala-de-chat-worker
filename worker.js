@@ -4,7 +4,7 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v2 con fotos y audio)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
     if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
       return new Response("Origen no permitido", { status: 403 });
@@ -50,6 +50,27 @@ export class Room {
       ws.send(JSON.stringify({ t: "pwok" }));
       return;
     }
+    if (d.t === "get") {
+      const id = String(d.id || "").slice(0, 16);
+      ws.send(JSON.stringify({ t: "media", id, data: (await this.state.storage.get("m:" + id)) || null }));
+      return;
+    }
+    if (d.t === "media") {
+      const data = String(d.data || "");
+      const ok = data.length <= 150000 && (
+        (d.kind === "image" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(data)) ||
+        (d.kind === "audio" && /^data:audio\/(webm|mp4|ogg|mpeg|aac|x-m4a)(;codecs=[a-z0-9.,]+)?;base64,[A-Za-z0-9+\/=]+$/i.test(data)));
+      if (!ok) { ws.send(JSON.stringify({ t: "err", text: "No se pudo enviar el archivo: es muy pesado o el formato no es válido." })); return; }
+      const id = crypto.randomUUID().slice(0, 8);
+      await this.state.storage.put("m:" + id, data);
+      const m = { t: "msg", name: me.name, uid: me.uid, text: "", kind: d.kind, id, ts: Date.now() };
+      let msgs = (await this.state.storage.get("msgs")) || [];
+      msgs.push(m);
+      msgs = await this.trim(msgs);
+      await this.state.storage.put("msgs", msgs);
+      this.broadcast(m);
+      return;
+    }
     if (d.t === "typ") {
       this.broadcast({ t: "typ", name: me.name, uid: me.uid }, ws);
     } else if (d.t === "msg") {
@@ -58,9 +79,17 @@ export class Room {
       const m = { t: "msg", name: me.name, uid: me.uid, text, ts: Date.now() };
       const msgs = (await this.state.storage.get("msgs")) || [];
       msgs.push(m);
-      await this.state.storage.put("msgs", msgs.slice(-100));
+      await this.state.storage.put("msgs", await this.trim(msgs));
       this.broadcast(m);
     }
+  }
+
+  // Guarda los últimos 100 mensajes y los archivos de los últimos 20 mensajes con foto o audio.
+  async trim(msgs) {
+    while (msgs.length > 100) { const o = msgs.shift(); if (o.id && !o.gone) await this.state.storage.delete("m:" + o.id); }
+    const live = msgs.filter(x => x.id && !x.gone);
+    while (live.length > 20) { const o = live.shift(); o.gone = true; await this.state.storage.delete("m:" + o.id); }
+    return msgs;
   }
 
   async hash(pw) {
