@@ -4,7 +4,7 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v2 con fotos y audio)");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v4 con borrado)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
     if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
       return new Response("Origen no permitido", { status: 403 });
@@ -35,9 +35,11 @@ export class Room {
         if (stored === undefined) { stored = h; await this.state.storage.put("pw", h); }
         if (stored !== h) { ws.send(JSON.stringify({ t: "deny" })); ws.close(1008, "pw"); return; }
       }
-      ws.serializeAttachment({ name: String(d.name || "Anónimo").slice(0, 24), uid: String(d.uid || "").slice(0, 20), admin: isAdmin });
+      const tok = String(d.tok || "").slice(0, 40);
+      const o = tok.length >= 8 ? await this.hash("tok:" + tok) : "";
+      ws.serializeAttachment({ name: String(d.name || "Anónimo").slice(0, 24), uid: String(d.uid || "").slice(0, 20), admin: isAdmin, o });
       const msgs = (await this.state.storage.get("msgs")) || [];
-      ws.send(JSON.stringify({ t: "hist", msgs }));
+      ws.send(JSON.stringify({ t: "hist", msgs: msgs.map(x => this.pub(x)) }));
       if (isAdmin) ws.send(JSON.stringify({ t: "admin" }));
       this.count();
       return;
@@ -50,6 +52,19 @@ export class Room {
       ws.send(JSON.stringify({ t: "pwok" }));
       return;
     }
+    if (d.t === "del") {
+      const msgs = (await this.state.storage.get("msgs")) || [];
+      const i = msgs.findIndex(x => x.ts === d.ts);
+      if (i < 0) return;
+      const m = msgs[i];
+      // Solo puede borrar quien lo escribió (por su clave secreta) o el administrador.
+      if (!me.admin && !(m.o && m.o === me.o)) return;
+      msgs.splice(i, 1);
+      if (m.id && !m.gone) await this.state.storage.delete("m:" + m.id);
+      await this.state.storage.put("msgs", msgs);
+      this.broadcast({ t: "del", ts: m.ts });
+      return;
+    }
     if (d.t === "get") {
       const id = String(d.id || "").slice(0, 16);
       ws.send(JSON.stringify({ t: "media", id, data: (await this.state.storage.get("m:" + id)) || null }));
@@ -57,18 +72,19 @@ export class Room {
     }
     if (d.t === "media") {
       const data = String(d.data || "");
-      const ok = data.length <= 150000 && (
+      const ok = data.length <= (d.kind === "audio" ? 300000 : 150000) && (
         (d.kind === "image" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(data)) ||
         (d.kind === "audio" && /^data:audio\/(webm|mp4|ogg|mpeg|aac|x-m4a)(;codecs=[a-z0-9.,]+)?;base64,[A-Za-z0-9+\/=]+$/i.test(data)));
       if (!ok) { ws.send(JSON.stringify({ t: "err", text: "No se pudo enviar el archivo: es muy pesado o el formato no es válido." })); return; }
       const id = crypto.randomUUID().slice(0, 8);
       await this.state.storage.put("m:" + id, data);
-      const m = { t: "msg", name: me.name, uid: me.uid, text: "", kind: d.kind, id, ts: Date.now() };
+      const m = { t: "msg", name: me.name, uid: me.uid, text: "", kind: d.kind, id, ts: Date.now(), o: me.o };
       let msgs = (await this.state.storage.get("msgs")) || [];
+      if (msgs.length) m.ts = Math.max(m.ts, msgs[msgs.length - 1].ts + 1);
       msgs.push(m);
       msgs = await this.trim(msgs);
       await this.state.storage.put("msgs", msgs);
-      this.broadcast(m);
+      this.broadcast(this.pub(m));
       return;
     }
     if (d.t === "typ") {
@@ -76,11 +92,12 @@ export class Room {
     } else if (d.t === "msg") {
       const text = String(d.text || "").trim().slice(0, 1000);
       if (!text) return;
-      const m = { t: "msg", name: me.name, uid: me.uid, text, ts: Date.now() };
+      const m = { t: "msg", name: me.name, uid: me.uid, text, ts: Date.now(), o: me.o };
       const msgs = (await this.state.storage.get("msgs")) || [];
+      if (msgs.length) m.ts = Math.max(m.ts, msgs[msgs.length - 1].ts + 1);
       msgs.push(m);
       await this.state.storage.put("msgs", await this.trim(msgs));
-      this.broadcast(m);
+      this.broadcast(this.pub(m));
     }
   }
 
@@ -91,6 +108,8 @@ export class Room {
     while (live.length > 20) { const o = live.shift(); o.gone = true; await this.state.storage.delete("m:" + o.id); }
     return msgs;
   }
+
+  pub(m) { const { o, ...r } = m; return r; }
 
   async hash(pw) {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("chat-en-vivo:" + pw));
