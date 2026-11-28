@@ -4,7 +4,7 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v5 vaciar sala)");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v6 videollamada)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
     if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
       return new Response("Origen no permitido", { status: 403 });
@@ -37,7 +37,7 @@ export class Room {
       }
       const tok = String(d.tok || "").slice(0, 40);
       const o = tok.length >= 8 ? await this.hash("tok:" + tok) : "";
-      ws.serializeAttachment({ name: String(d.name || "Anónimo").slice(0, 24), uid: String(d.uid || "").slice(0, 20), admin: isAdmin, o });
+      ws.serializeAttachment({ name: String(d.name || "Anónimo").slice(0, 24), uid: String(d.uid || "").slice(0, 20), admin: isAdmin, o, cid: String(d.cid || "").slice(0, 16) });
       const msgs = (await this.state.storage.get("msgs")) || [];
       ws.send(JSON.stringify({ t: "hist", msgs: msgs.map(x => this.pub(x)) }));
       if (isAdmin) ws.send(JSON.stringify({ t: "admin" }));
@@ -50,6 +50,29 @@ export class Room {
       if (!me.admin) return;
       await this.state.storage.put("pw", await this.hash(String(d.pw || "").slice(0, 40)));
       ws.send(JSON.stringify({ t: "pwok" }));
+      return;
+    }
+    if (d.t === "call-join") {
+      if (!me.cid) return;
+      const live = this.state.getWebSockets().filter(w => { const a = w.deserializeAttachment(); return a && a.call && w !== ws; });
+      if (live.length >= 6) { ws.send(JSON.stringify({ t: "call-full" })); return; }
+      me.call = true; ws.serializeAttachment(me);
+      ws.send(JSON.stringify({ t: "call-peers", peers: live.map(w => { const a = w.deserializeAttachment(); return { cid: a.cid, name: a.name }; }) }));
+      return;
+    }
+    if (d.t === "call-leave") {
+      if (me.call) { me.call = false; ws.serializeAttachment(me); this.callBroadcast({ t: "call-left", cid: me.cid }, ws); }
+      return;
+    }
+    if (d.t === "sig") {
+      if (!me.call) return;
+      const data = d.data;
+      if (JSON.stringify(data || "").length > 20000) return;
+      const to = String(d.to || "");
+      for (const w of this.state.getWebSockets()) {
+        const a = w.deserializeAttachment();
+        if (a && a.call && a.cid === to) { try { w.send(JSON.stringify({ t: "sig", from: me.cid, name: me.name, data })); } catch {} break; }
+      }
       return;
     }
     if (d.t === "clear") {
@@ -117,6 +140,14 @@ export class Room {
     return msgs;
   }
 
+  callBroadcast(obj, except) {
+    const s = JSON.stringify(obj);
+    for (const w of this.state.getWebSockets()) {
+      const a = w.deserializeAttachment();
+      if (w !== except && a && a.call) { try { w.send(s); } catch {} }
+    }
+  }
+
   pub(m) { const { o, ...r } = m; return r; }
 
   async hash(pw) {
@@ -124,8 +155,13 @@ export class Room {
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
   }
 
-  webSocketClose(ws) { try { ws.close(); } catch {} this.count(); }
-  webSocketError() { this.count(); }
+  webSocketClose(ws) {
+    const a = ws.deserializeAttachment();
+    if (a && a.call) this.callBroadcast({ t: "call-left", cid: a.cid }, ws);
+    try { ws.close(); } catch {}
+    this.count();
+  }
+  webSocketError(ws) { this.webSocketClose(ws); }
 
   broadcast(obj, except) {
     const s = JSON.stringify(obj);
