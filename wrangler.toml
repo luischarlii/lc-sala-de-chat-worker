@@ -6,7 +6,7 @@ compatibility_date = "2024-11-01"
 directory = "./public"
 
 [vars]
-ALLOWED_ORIGIN = "https://lc-sala-de-chat.paragugliar.workers.dev"
+ALLOWED_ORIGIN = "https://lc-sala-de-chat.paragugliar.workers.dev,https://luischarlii.github.io"
 
 [[durable_objects.bindings]]
 name = "ROOM"
