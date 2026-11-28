@@ -4,7 +4,7 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v4 con borrado)");
+    if (url.pathname !== "/ws") return new Response("Chat en vivo: servidor activo (v5 vaciar sala)");
     if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
     if (env.ALLOWED_ORIGIN && req.headers.get("Origin") !== env.ALLOWED_ORIGIN)
       return new Response("Origen no permitido", { status: 403 });
@@ -50,6 +50,14 @@ export class Room {
       if (!me.admin) return;
       await this.state.storage.put("pw", await this.hash(String(d.pw || "").slice(0, 40)));
       ws.send(JSON.stringify({ t: "pwok" }));
+      return;
+    }
+    if (d.t === "clear") {
+      if (!me.admin) return;
+      const msgs = (await this.state.storage.get("msgs")) || [];
+      for (const m of msgs) if (m.id && !m.gone) await this.state.storage.delete("m:" + m.id);
+      await this.state.storage.put("msgs", []);
+      this.broadcast({ t: "cleared" });
       return;
     }
     if (d.t === "del") {
