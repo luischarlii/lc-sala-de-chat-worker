@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14110d">
+<title>Panel del administrador</title>
+<style>
+:root{--ink:#14110d;--cream:#fff6e0;--gold:#e6c36a;--mu:#c9bb9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));min-height:100dvh}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:1.25em;margin:.2em 0;color:var(--gold)}
+button{font:inherit;border:0;border-radius:.6em;background:linear-gradient(#f0d27c,#d9ae4a);color:#2a1d05;font-weight:700;padding:.65em .9em}
+input[type=password]{font:inherit;width:100%;border:1px solid rgba(230,195,106,.45);border-radius:.6em;padding:.65em .75em;background:rgba(255,246,224,.08);color:var(--cream)}
+label{display:flex;gap:.5em;align-items:center;font-size:.85em;color:var(--mu)}
+#login,#panel{display:flex;flex-direction:column;gap:10px}
+#panel{display:none}
+#bar{display:flex;align-items:center;gap:.6em;font-size:.85em;color:var(--mu)}
+#bar b{flex:1}
+#bar button{padding:.35em .7em;font-size:.9em}
+#err{color:#ff9b8f;font-size:.9em;min-height:1.2em}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+li{background:rgba(255,246,224,.07);border:1px solid rgba(230,195,106,.25);border-radius:.8em;padding:.6em .8em}
+li.new{border-color:var(--gold);background:rgba(230,195,106,.12)}
+li b{color:var(--gold)}
+li small{display:block;color:var(--mu)}
+#sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#sum div{background:rgba(230,195,106,.1);border:1px solid rgba(230,195,106,.35);border-radius:.8em;padding:.5em;text-align:center}
+#sum b{display:block;font-size:1.6em;color:var(--gold);line-height:1.1}
+#sum span{font-size:.75em;color:var(--mu)}
+.sub{font-size:1em;color:var(--gold);margin:.8em 0 .1em}
+#live li{border-color:rgba(47,163,107,.6)}
+.acts{display:flex;gap:.4em;margin-top:.5em;flex-wrap:wrap}
+.acts button{padding:.3em .6em;font-size:.8em}
+.acts button:last-child{background:#c0392b;color:#fff}
+#idle li{opacity:.85}
+#liveEmpty{color:var(--mu);font-size:.9em}
+#empty{color:var(--mu);font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+  <h1>🛎️ Panel del administrador</h1>
+
+  <div id="login">
+    <p style="margin:0;color:var(--mu);font-size:.9em">Escribe tu clave de administrador para ver las salas que se van abriendo.</p>
+    <input id="key" type="password" placeholder="Clave de administrador" autocomplete="off">
+    <label><input type="checkbox" id="rem"> Recordar en este dispositivo</label>
+    <button id="go">Entrar</button>
+    <div id="err"></div>
+  </div>
+
+  <div id="panel">
+    <div id="bar"><b id="st">Conectando…</b><button id="snd">🔔</button><button id="out">Salir</button></div>
+    <p style="margin:0;color:var(--mu);font-size:.85em">Aquí aparece cada vez que alguien entra a una sala vacía. Deja esta página abierta para recibir el aviso con sonido.</p>
+    <div id="sum"><div><b id="sA">0</b><span>Salas activas</span></div><div><b id="sP">0</b><span>Personas conectadas</span></div><div><b id="sK">0</b><span>Salas registradas</span></div></div>
+    <h2 class="sub">🟢 En servicio ahora</h2>
+    <ul id="live"></ul>
+    <div id="liveEmpty">Ninguna sala tiene gente en este momento.</div>
+    <h2 class="sub">💤 Sin gente (registradas)</h2>
+    <ul id="idle"></ul>
+    <h2 class="sub">🕘 Últimas aperturas</h2>
+    <ul id="list"></ul>
+    <div id="empty">Todavía no se ha abierto ninguna sala.</div>
+  </div>
+</main>
+
+<script>
+(function(){
+var WS_URL="wss://lc-sala-de-chat.paragugliar.workers.dev/admin-ws";
+var $=function(i){return document.getElementById(i)};
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var rooms=[],ws,key="",retry=0,stop=false,mute=st("adm_mute")==="1",actx=null,lastSeen=Number(st("adm_seen"))||0,log=[];
+
+function unlock(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
+function tone(f,t0,d){var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+t0;o.type="sine";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.05)}
+function beep(){if(mute||!actx)return;try{tone(660,0,.15);tone(880,.17,.15);tone(1100,.34,.25)}catch(e){}}
+
+function fmt(ts){try{return new Date(ts).toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+function render(){
+  var ul=$("list");ul.textContent="";
+  log.slice().reverse().forEach(function(e){
+    var li=document.createElement("li");if(e.ts>lastSeen)li.className="new";
+    var b=document.createElement("b");b.textContent=(e.isNew?"🆕 Sala nueva: ":"↺ Sala abierta: ")+(e.room||"(sin código)");
+    var s=document.createElement("small");s.textContent="Entró: "+(e.name||"Anónimo")+" · "+fmt(e.ts);
+    li.appendChild(b);li.appendChild(s);ul.appendChild(li);
+  });
+  $("empty").style.display=log.length?"none":"";
+}
+function actions(li,room){
+  var row=document.createElement("div");row.className="acts";
+  [["🧹 Vaciar mensajes","clear","¿Vaciar todos los mensajes, fotos y audios de la sala «"+room+"»?"],
+   ["⛔ Cerrar y borrar","close","¿Cerrar la sala «"+room+"», sacar a todos y borrar todo (mensajes, archivos y contraseña)? No se puede deshacer."]].forEach(function(x){
+    var b=document.createElement("button");b.type="button";b.textContent=x[0];
+    b.onclick=function(){if(confirm(x[2])&&ws&&ws.readyState===1)ws.send(JSON.stringify({t:"cmd",act:x[1],room:room}))};
+    row.appendChild(b);
+  });
+  li.appendChild(row);
+}
+function renderRooms(){
+  var act=rooms.filter(function(r){return r.n>0}).sort(function(a,b){return b.n-a.n});
+  var people=0;act.forEach(function(r){people+=r.n});
+  $("sA").textContent=act.length;$("sP").textContent=people;$("sK").textContent=rooms.length;
+  var ul=$("live");ul.textContent="";
+  act.forEach(function(r){
+    var li=document.createElement("li");
+    var b=document.createElement("b");b.textContent=(r.locked?"🔒 ":"🔓 ")+(r.room||"(sin código)")+" · "+r.n+(r.n>1?" personas":" persona");
+    var s=document.createElement("small");s.textContent=(r.names||[]).join(", ")+" · abierta desde "+fmt(r.first);
+    li.appendChild(b);li.appendChild(s);actions(li,r.room);ul.appendChild(li);
+  });
+  var idle=rooms.filter(function(r){return r.n===0}).sort(function(a,b){return b.ts-a.ts}).slice(0,50);
+  var ul2=$("idle");ul2.textContent="";
+  idle.forEach(function(r){
+    var li=document.createElement("li");
+    var b=document.createElement("b");b.textContent=(r.locked?"🔒 ":"🔓 ")+(r.room||"(sin código)");
+    var s=document.createElement("small");s.textContent="Última actividad: "+fmt(r.ts);
+    li.appendChild(b);li.appendChild(s);actions(li,r.room);ul2.appendChild(li);
+  });
+  $("liveEmpty").style.display=act.length?"none":"";
+}
+function markSeen(){if(log.length){lastSeen=log[log.length-1].ts;st("adm_seen",String(lastSeen))}}
+
+function connect(){
+  ws=new WebSocket(WS_URL);
+  ws.onopen=function(){retry=0;ws.send(JSON.stringify({t:"auth",key:key}))};
+  ws.onmessage=function(e){
+    var d;try{d=JSON.parse(e.data)}catch(x){return}
+    if(d.t==="deny"){stop=true;st("adm_key",null);$("panel").style.display="none";$("login").style.display="flex";$("err").textContent="Clave incorrecta.";return}
+    if(d.t==="log"){log=Array.isArray(d.log)?d.log:[];$("login").style.display="none";$("panel").style.display="flex";$("st").textContent="🟢 En línea";render()}
+    else if(d.t==="cmd-ok"){alert(d.act==="close"?"Sala cerrada y borrada.":"Mensajes vaciados.")}
+    else if(d.t==="cmd-err"){alert("No se pudo completar la acción. Intenta de nuevo.")}
+    else if(d.t==="rooms"){rooms=Array.isArray(d.rooms)?d.rooms:[];renderRooms()}
+    else if(d.t==="open"&&d.ev){log.push(d.ev);if(log.length>100)log.shift();render();beep();if(navigator.vibrate)navigator.vibrate(200);document.title="(•) Panel del administrador"}
+  };
+  ws.onclose=function(){if(stop)return;$("st").textContent="🟠 Reconectando…";setTimeout(connect,Math.min(1000*(++retry),8000))};
+}
+function start(){stop=false;if(ws){try{ws.onclose=null;ws.close()}catch(e){}}connect()}
+
+$("go").onclick=function(){
+  unlock();key=$("key").value;if(!key)return $("err").textContent="Escribe tu clave.";
+  $("err").textContent="";st("adm_key",$("rem").checked?key:null);start();
+};
+$("key").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("snd").textContent=mute?"🔕":"🔔";
+$("snd").onclick=function(){mute=!mute;st("adm_mute",mute?"1":"0");this.textContent=mute?"🔕":"🔔";if(!mute){unlock();beep()}};
+$("out").onclick=function(){stop=true;try{ws.close()}catch(e){}st("adm_key",null);key="";$("key").value="";$("panel").style.display="none";$("login").style.display="flex"};
+document.addEventListener("click",function(){unlock();if(log.length){markSeen();document.title="Panel del administrador"}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!stop&&key&&(!ws||ws.readyState>1))start()});
+
+var saved=st("adm_key");if(saved){key=saved;$("rem").checked=true;$("login").style.display="none";$("panel").style.display="flex";start()}
+})();
+</script>
+</body>
+</html>
