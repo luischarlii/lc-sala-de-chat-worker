@@ -1,2 +1,421 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página</title></head><body><script>var _0x1ef0dc=["=0nC9tHIpgicvJncFRXZrN2bTJWZ3pQfg03egg2Y","0F2Yg0HI7kCKlN3bsNmLzdHI7BSeyRHI7BSKzdHK","lN3bsNEdlt2YvNlYldnC9pwOpkSfg01WgwHfgkSK","ic2bsJCK0V2ZuU2ZhJ3b0NnLlRXY0NnLzlGa0BCd","pF2dhhCI6c2bsBCLic2bsJCI6QHI7hSeml2Zulmc","0NnLO90UKhCZuV2cuM3dKsTK9BSZ1JHdgozavBye","oQnbl1GajFGd0FUZ6lGbhlmclNnLzdnC9pwOuJXd","0VmcgsTKi8mbiACL4ADMxgSZz9Gbj5yc3ByOpkSf","gISeuVGZiAiO0ByeoknZpdmbpJHdz5iTPNlSoQmb","lNnLzdnC7BSKZV0Sf5USNRUQuYnbl5ycphGdg0TP","hASKiICI8xHI5V2auQGKn5WayR3UgwHfgkVRL9lT","J1ERB5iduVmLzlGa0FCKgYWaKsjbyVHdlJHIpICa","0VXYiASP9ECI05CZoAiZppQfgsjbyVHdlJHI7BCa","jRXYjBSfgsTK3FmcoU2cyFGcu40TTpEI9ACZgsHI","5JHdKsDZgQXZspwegkydhJHIsM3doU2ZhN3cl1Ed","lt2YvNlYldHIj5WezFmC9pwOp0HIdBzWylWYwBiO","0V2aj92UiV2dgwSMwEDI6MXd0FGdzByegwCbsVnb","oU2cu9GczVmUgcXZuBibyVHdlJnC7kSXxslcpFGc","oQXZrN2bTJWZXRHclN2Yh5SZ0FGdz5ycphGdKsTK","oIXahBFdlt2YvNlYldFI3Vmbg0DIylWYwBCdz52b","jpQfKsTKis2bigSZz52bwNXZSBydl5GIuJXd0Vmc","K0nC9BSf7BCajRXYjBSfgsTKzhCZuV2cucHI7BSe","yRHI7BSKr9mLhBiJmASYoAiZppwOpgCduVWboNWY","0RXQlpXasFWayV2clRmL3BSPgEGI0NnbvNmC7BSK","pgyc0V2aj92UiV2V0V2ZuUGdhR3cuMXaoRHIm9GI","3BCdz52bjhCIy9mZKsTK9BidlBCLi4WZw9mIgoDd","gsHK5ZWan5WayR3cu40TTpEI9AycgQ3cu92YKsTK","pADMx0CKlNWasNnLn9GbgwiIn9GbigCd1BnLldWY","y9Gdz5SZ0FGdz5ycphGdgQXahdXYKsTK2VGKoNXd","w5yZvxmC701WgwHfgkSKic2bsJCK0V2ZuU2ZhJ3b","0NnLlRXY0NnLzlGa0BCdpF2dhhCI9AyZvxGI0Nnb","vNmC70HIpgydv5mLlRXYEBCf8BSKzRnLlhiclJWb","15EI6MHdgwydl50cp5SZhECI6cXZONXagwSK0IDI","sADKlNWasNnLpIiIgwHfgUWbh5mLlhyZulmc0NFI","6UWbh5GIskCMzACLwgSZjlGbz5SKiICI8xHIt92b","y5SZocmbpJHdTBiOt92byByeg0DI2VGI0NnbvNmC","9ByOp0HIwADNgozc1RXY0NHI7BCLiQWYiJCKlNnb","vB3clJFI3Vmbg4mc1RXZyByegg2Y0F2Yg0HI7kCK","u92cq5SclJHI0lWY3FGI9ASZgsHI5JHdKsTZgQXZ","spwegkiIuVGcv9iIg0TP9ASZtFmboRXYw5CbyVHI","mYCIiQ1UPBlIg0TP9ACZvhGdl1mLxVmcoAiZppwO","pwmc15SclJHKMJVVgcXZuBSPgwmc1BCdz52bjpwe","gkSclJHKoNGdlZGIj5WezFmC9ByO25WZg0DI25WZ","uMXaoRHI7UGdhR3cg0DIlRXY0NnLzlGa0Byegkid","uVGIsUGdhR3coI3b0NWdyR3cu92YKsHI5JHdzl2Z","lJFIzNXYsNGI0J3bwhXZK4SrDXXchBSY0NWZu92Y","gU2cgkCbtRHau4WatRWYoAicvRWYyR3cp5WatRWY","gwWZkBCbl5WYwBCbFBiLzFGdyVWaiFGIzFGbhNHI","lRGIsFmc05WZjBybyR3cpdWZSByLvoQfK0nC7kCd","wV2Y4VGIs0HI0NXasBCLoR3ZuVGbuQ3cpxGI64GI","sIibiAiO0ByeoQ3chNGZh9mci5ycphGdKsTXpgyc","lVHbhZnLuVWZz5iLusFI9ACdzlGbgQ3cu92YK0nC","7kSfgQWaj5SYgoDZpNGIsUWbh5mLhBiOl1WYuBye","gwCZpNmLhBCf8BCZpVnLhhCdlNnLuVWZzBSKhhCI","mlmC7kCK05WZth2YhRHdBVmepxWYpJXZzVGZucHI","9ASYgQ3cu92YKsTZ15Wa052bjBSK0BXZjhXZg0TP","9AydoAiZppwegkSKoMHdlt2YvNlYldFdldmLlRXY","0NnLzlGa0BiZvBydgQ3cu92YoAicvZmC7kCKwFWT","gcXZuBSPg4WZlNHI0NnbvNmCukCZpVHIy9GcgEGc","1J3ZhBSZzhCIzFGdyVWaiFGIzFmallmdgMXZu9Wa","4VmbvNGIhdmblRHIlVXcuVXYgoXZ2BSYs92cgEmb","1BSY05WZ1NGIh52bzJXZwBSYuVFIv8iC7BSK0BXZ","jhXZoQnb192YK0nC9BSf7BCajRXYjBSfgsTKzhCZ","uV2cucHI7BSeyRHI7BSK0BXZjhXZg0TPhAydoAiZ","pBSKpgyc0V2aj92UiV2V0V2ZuUGdhR3cuMXaoRHI","m9GI3BCdz52bjhCIy9mZKsTKqJ2boknZpdmbpJHd","z5iTPNlSg0DIzBCdz52bjpwegkCdwV2Y4VGIsomY","vhCdzF2YkF2byJmC9ByOpM3doU2cvx2Q0V2aj92U","iV2duMXaoRHI7BSKzdHKy9mcyVEdlt2YvNlYldnC","9pwOpM3doQnb192YuMXaoRnC9tHIoNGdhNGI9ByO","pgSZz9Gbj5yc3Byegknc0pwOpM3dgwSfgQWaj5SY","goDZpNGIsICdmVGbtwGbhNmIgoDdgsHK0NXYjRWY","vJnQsxWYj5ycphGdgkCbsF2YuEGImYCIhhCImlmC","7kCK05WZth2YhRHdBVmepxWYpJXZzVGZuM3dg0DI","hBCdz52bjpwegkyc3hSZz9GbDRXZrN2bTJWZ3pQf","KsTKiICKul2bq5SKpICMiACLygCdyFGdTRWYw5SK","2EDKn5WayR3UvRnL4BiP9ACeoAXYt5SXpIGK5Fmc","yFEO05WaVBydl5mLu4yWg4mc1RXZypwOpkydwByK","gIiOvZXa21ibl1Cdhh2YigSZk92YuVmLpgiclR2b","j5WR0hXZUBydl5GIsIiN1ITLBh0UigCdzV2ZpRmL","lxGdiV3cu8GdwlncjBCdpF2dhBSPgIGI0NnbvNmC","7BSK3BHKoNXYoByYul3chpQfgsjcg4mc1RXZyByO","tBSPg0HIy5iLuACLvByegQ3cu92YgsHIp0GKiVHc","K0nC9pQfg03egg2Y0F2Yg0HI7kycoQmblNnL3Bye","gknc0ByegkCbsF2YuEGImYCIhBiJmACdwV2Y4VGI","90TIgcHKgYWaKsTKoQnbl1GajFGd0FUZ6lGbhlmc","lNXZk5ydg0DIhBCdz52bjpwegkSKoMHdlt2YvNlY","ldFdldmLlRXY0NnLzlGa0BiZvBydgQ3cu92YoAic","vZmC7kiai9GK5ZWan5WayR3cu40TTpEI9AycgQ3c","u92YKsHIpQHclNGelBCLqJ2boQ3chNGZh9mcCxGb","hNmC9pwOzd2ctBibyVHdlJnC9ByOpQWau8GIrAiI","60mIoUGdlxWZk5SZnFmcvR3cuUGdhR3cuMXaoRHI","0lWY3FGI7UWdyRHI9ASZu92Zu8GI7kCK0ZWaoNnL","lZXasBSPg8GI0NnbvNGI7BSKwIDI+ACa0dmblxmL","lZXashCIlxWaodnC7kSZu92ZugXIgYiJgQWaugHI","+0DI4hiclRHbpZmLzd2ctBSPgUmdpxGI0NnbvNmC","9ByOpQWau8GIrAiI60mIoUGdlxWZk5SZnFmcvR3c","uUGdhR3cuMXaoRHI0lWY3FGIpUmbvdmLvFCImYCI","klmLvhCImlGI7kCK0ZWaoNnLzd2ctBSPg8GI0Nnb","vNGI7BSKwATMg4DIoR3ZuVGbuM3Zz1GKgUGbph2d","KsHIpM3Zz1GKtlmc0ByYul3chpgLvlGZ1FGIvByb","09mZg42bjByclpWYz5WZtBCMyAycv1Wa0xmuDDyc","vxGIlRGIz9mdph2YyFGIz9GbgkHIzVmahNnbl1GI","wATMgM3btlGdsp7wgM3bsBSYkJXY1dEIv8iC9pQf","KsTKp0GKiVHcuMXaoRHK0NXYjRWYvJnYuMXaoRnC","7kSKzd2cthSbpJHduMXaoRHI0lWY3FGIsIycnNXb","igCd1BnLldWYy9Gdz5SZ0FGdz5ycphGdgQXahdXY","KsTKthCazVHcuM3Zz1mC7kSMgsCIzRnLdFDItACa","0dmblxmLzd2ctt1cnNXbgwyc05SbogXYt5Ca0FWT","g0DIzRnLtBSKoR3ZuVGbuM3Zz1GKgYWaKsTXbBCf","8BSKpIycnNXbigCdldmLldWYy9Gdz5SZ0FGdz5yc","phGdgQXahdXYoASPgM3Zz1GI0NnbvNmC70HIv5SZ","tBiOvBCLpgydv5mLlRXYEBiOzRHIsQHelRHIsQWa","15SZtBiOklWdgwSZtFmbuUWbgoTZtFmbgwiInNXb","iAiO0Byeg0DItBCdz52bjpwOuJXd0VmcgkCd4VGd","hgCImlmC7kCMwATMgwCMoU2Ypx2cukCKtlmc05SK","iICI8xHI0hXZ05CZocmbpJHdTBSPgQHelRHI0Nnb","vNmC7BSKic2ctJCI90TPgQnLkhCImlGIlNHblBSf","KsTKzdHIs0HIklWduUWbgoDZpVHIsUWbh5mLl1GI","6UWbh5GIsICc5RnIgoDdgsHK0NXYjRWYvJnYuMXa","oRnC7BSKiAXe0JCI90TPgQnLkhCImlmC9pwOuJXd","0VmcKsTKp0GKiVHcuMXaoRHK0NXYjRWYvJnYuMXa","oRnC7kycnNXbgwiIzd2ctJCK0VHcuU2ZhJ3b0NnL","lRXY0NnLzlGa0BCdpF2dhpwOpM3Zz1GKtlmc05yc","phGdgQXahdXYg0DIzd2ctpwOp0GKoNXdw5ycnNXb","KsTKxAyKgMHdu0VMg0CIoR3ZuVGbuM3Zz12Wzd2c","tBCLzRnLthCeh1mLoRXYNBSPgMHdu0GIpgGdn5WZ","s5ycnNXboAiZppwOdtFI8xHIpkiIzd2ctJCK0V2Z","uU2ZhJ3b0NnLlRXY0NnLzlGa0BCdpF2dhhCI9Ayc","nNXbgQXZspwO9BybuUWbgozbgwSKoc3bu5SZ0FGR","gozc0BCLklGIsQmbptmLkBiOk5WarBCLiICI6QHe","lRHIsQWa15SZtBiOklWdgwSZtFmbuUWbgoTZtFmb","gwiInNXbiAiO0Byeg0DItBCdz52bjpwOpEGdhRGI","sQWagsCIioTbigCd1BnLldWYy9Gdz5SZ0FGdz5yc","phGdgQXahdXYKsTK4ACLwgSZjlGbz5SKoQUSVVVb","vRmbhJnLvRHc5J3Yg0DIklGI0NnbvNmC9ByOuJXd","0VmcgsTKp0HIi4ybklGbhOsdgMXZg8mbg8Gdh1mc","vZGIsVGIvBybkF2clBHI5VXbgMXZgozb2lGajJXY","gwWZgIXYpZnblBybkVHcgU2cg8mTiAiO0hXZ0BCL","iInclJCI6QHI7hSeml2Zulmc0NnLO90UKhCZuV2c","uM3dgsHIps2bhgCImlmC7kSKpEGdhRGK0NXZ05Sa","vQyKd1zLctSOtAjetEmWtE0WsQjNlNXYitzPpsSX","s4SOtAjetE2W9M3YlR2bjtDKpEGNt1Ce8NWYhx3Z","lBXb8d2ZvxHNw1GftJWZ3hyLc9WakVXY6EGdhRmX","vAiJmAiIvlGZ1FmIg0TP9ACZul2auQGKKwHfgkSK","hRXYkhCdzVGdu8CJr0VPvw1K50CM61SYa1SQbxCN","2U2chJ2OpAnYldHfn5Gc8dWZwpGKvwVZnFWbppTY","0FGZe9CImYCIiU2Zh1WaiASP90DIk5War5CZooAK","gYiJgkCMwADM1EDI6ACMwADMwMDI/AiIvlGZ1FmI","g0TP9ACZul2auQGKg0DPggGdn5WZs5SY0FGZg0DI","r9GI0NnbvNmC7kiIiACf8BSY0FGZuQGKn5WayR3U","g0DIhRXYkBCdz52bjpwegkiIhlGZl1mIg0TP9ACd","uQGKgYWaK0nC74mc1RXZypwOpkSfgwGb15GI8xHI","pkCZpByKgIiOtJCK0V2ZuU2ZhJ3b0NnLlRXY0NnL","zlGa0BCdpF2dhhCI6EGdhRGIsQWagwiIhlGZl1mI","goDdgsHK5ZWan5WayR3cu40TTpEKk5WZz5yc3pwO","pYTMgwCMoU2Ypx2cukiIiACf8BCZp5CZocmbpJHd","TBSPgQWagQ3cu92YKsHIpICdldmIg0TP9ACduQGK","gYWaK0nC74mc1RXZypwOp0HIzRnLtBiOzRHIsICb","lRmIgoDdgsHK0NXYjRWYvJnYuMXaoRnC7kycnNXb","gwiIzd2ctJCK0VHcuU2ZhJ3b0NnLlRXY0NnLzlGa","0BCdpF2dhpwOpQWau0GIrAiI60mIoUGdlxWZk5SZ","nFmcvR3cuUGdhR3cuMXaoRHI0lWY3FGIpUmbvdmL","tFCImYCIklmLthCImlmC7kSMgwSaoU2YpxGcz5yc","nNXbKsjbyVHdlJHIpkybuUWbg0TP9Aybu0GImYCI","v5SboECImYCIulWbkFmLl1WIoAiZppgLy9GZhJHd","zlmbp1GZhBCblBybgkSY0VmcjV2cgUmdhx2YgU3c","gI3bwhCIzOcailmcjNXZg8Gbg4WZpVXcgIXYyJ3b","iBSZkVWdwBybs92Ug8yLKsTXpt1cnNXbg0DItBCd","z52bjpwOuJXd0VmcgkCMgwDIphCImlmC7kyc05CZ","g0TP9Ayc05Ceg4TPggHK4VGZulEZulmZuM3Zz1GI","9ASagQ3cu92YKsTXbBCf8BSKpIycnNXbigCdldmL","ldWYy9Gdz5SZ0FGdz5ycphGdgQXahdXYoASPgM3Z","z1GI0NnbvNmC7BSKiwWZkJCI90TPgQnLkhCImlmC","9pwOuJXd0VmcKsTK9BiIkVmchVGbjJCI6QHI7hCd","zF2YkF2byJmLzlGa0pwOp01WgwiIzd2ctJCK0VHc","uU2ZhJ3b0NnLlRXY0NnLzlGa0BCdpF2dhpwOpQWa","u0GIrAiI60mIoUGdlxWZk5SZnFmcvR3cuUGdhR3c","uMXaoRHI0lWY3FGIpUmbvdmLtFCImYCIklmLthCI","mlGIpM3Zz1GIm9GItBCdz52bjhCIy9mZKsTXbBCf","8BSKpIycnNXbigCdldmLldWYy9Gdz5SZ0FGdz5yc","phGdgQXahdXYoASPgM3Zz1GI0NnbvNmC74mc1RXZ","yBSKulWbkFmLl1WIoAiZppwegkiIyFWZsNmIg0TP","9ACduQGKgYWaK0nC74mc1RXZypQfK0HI7sWYlJnY","g03egg2Y0F2Yg0HI7kSK9BSY0FGZgwSZtFmbuUWb","goTZtFmbgwCZpNmLl1GI602byZGIsIyZpNnIgoDd","gsHK5ZWan5WayR3cu40TTpEKk5WZz5ydgsHI5JHd","gsHIp8Gdg0TP9ACZpNmLhBiJmACbsF2YuEGImYCI","hhCImlmC7kCK05WZth2YhRHdBVmepxWYpJXZzVGZ","ucHI9ASYgQ3cu92YKsHIpkCKzRXZrN2bTJWZXRXZ","n5SZ0FGdz5ycphGdgY2bgcHI0NnbvNGKgI3bmpwO","pIiIgwHfg8GduQGKn5WayR3Ug0DIvRHI0NnbvNmC","74mc1RXZyBSKwADMwIDI+ACa0dmblxmLpIiIgwHf","gEGdhRGK5ZWan5WayR3cu40TTpEKgYWaKsTY0FGZ","uQGI9ASY0FGZgQ3cu92YKsjbyVHdlJHIpwGbhNmL","l1WIoAiZppwegkiInl2ciASP90DI05CZoAiZppQf","KsjbyVHdlJnC9ByOpM3dgwSfgQWaj5SZtBiOkl2Y","gwiI0ZWZs1CbsF2YiAiO0ByeoQ3chNGZh9mcCxGb","hNmLzlGa0ByOpUWboQnbl1GajFGd0FUZ6lGbhlmc","lNnLzdHI7U2csFmZg0DIsxWYj5SZtByegkCbsF2Y","uUWboAiZppwegkiIlZXYlxWLsxWYjJCI90TPgQnL","khCImlmC9pwOuJXd0VmcKsTKp0HIp0HI70HIl1WY","u5SYgoTZtFmbgwCZpNmLhBiOkl2YgsHIuJXd0Vmc","gsTKoQnbl1GajFGd0FUZ6lGbhlmclNXZk5ydg0DI","hBCdz52bjByeg4TPgcHKwFWbuUmdpxGI6MnclVGc","gwiIzJXZlBXLsxWYjJCI6QHI7hSeml2Zulmc0NnL","O90UKhCZuV2cuM3dKsTKl1GK05WZth2YhRHdBVme","pxWYpJXZz5yc3ByOlVnc0BSPgwGbhNmLl1mC9ByO","uJXd0VmcgsTKp0HIiwGb1ZWLsxWYjJCI6QHI7hSe","ml2Zulmc0NnLO90UKhCZuV2cuM3dgsHIpYDI94DI","oR3ZuVGbuUmdpxGKgYWaKsTK9ByOzdHI90TIgcHI","mYCIsxWYj5SYgYiJgEGIuJXd0VmcgsTKoQnbl1Ga","jFGd0FUZ6lGbhlmclNXZk5ydg0DIhBCdz52bjBye","g4TPgcHKyVGdslmZukCKzRXZrN2bTJWZXRXZn5SZ","0FGdz5ycphGdg0DIlZXasBCdz52bjpwOuJXd0Vmc","gkCZpNmLl1WIoAiZppwegkiIul2bq1CbsF2YiASP","90DI05CZoAiZppQfKsjbyVHdlJnC7kSK9BiIr92d","wJCI6QHI7hSeml2Zulmc0NnLO90UKhCZuV2cuM3d","KsTKpkCM0ACLwgSZjlGbz5SKiICI8xHI3BnLkhyZ","ulmc0NFKoNXYo5ycphGdgQXahdXYgwiI3BnIoQXd","w5SZnFmcvR3cuUGdhR3cuMXaoRHI0lWY3FmC74mc","1RXZyBSKulWbkFmLl1WIoAiZppwegkiI3BHdlNnI","g0TP9ACduQGKgYWaKsjbyVHdlJHIpUWbhgCImlmC","7kCK05WZth2YhRHdBVmepxWYpJXZzVGZuM3dg0DI","l1GI0NnbvNmC9pwOuJXd0VmcKsTKoQnb192YuMXa","oRnC7kSK9BiIulWbkFmIgoDdgsHK5ZWan5WayR3c","u40TTpEKk5WZz5yc3BSKulWbkF0cphCImlmC7kSK","9BSKpgHKiVHcuMXaoRHI+0DI4hCch1mLzd2ctBiO","zd2ctBCLiQ3cphmIgoDdgsHK5ZWan5WayR3cu40T","TpEKk5WZz5yc3pwOdtFI8xHIpkiIzd2ctJCK0V2Z","uU2ZhJ3b0NnLlRXY0NnLzlGa0BCdpF2dhhCI9Ayc","nNXbgQ3cu92YKsTK9BSK2EDIsADKlNWasNnLpIiI","gwHfgQWaj5CZocmbpJHdTBiOkl2Ygwybgwibp1GZ","BNXagojbp1GZhBCLpAjMgwCMoU2Ypx2cukiIiACf","8BCZpVnLkhyZulmc0NFI6QWa1BCLpQjMgwCMoU2Y","px2cukiIv1WauN7wuFkIgwHfgUWbh5mLkhyZulmc","0NFI6UWbh5GI7hCduVWboNWY0RXQlpXasFWayV2c","uM3dK0nC9tHIoNGdhNGI9pwOpkSf7BiP9ASKogCa","jRXYj5SK9BSK9BSKoc3bu5SZ0FGRgozc0BCL3VmT","zlGIskCNyACLwgSZjlGbz5SKi8Wbp52sD7WQiACf","8BSZtFmbuQGKn5WayR3UgoTZtFmbKwSKwMDIsADK","lNWasNnLpIiIgwyZv0VL50CM61SYet1LoU2YhxGc","lJnLpgSZzF2QyV2dvx0b05SKiICI8xHIt92by5CZ","ocmbpJHdTBiOt92bypweoknZpdmbpJHdz5iTPNlS","goTek9mYgwiIUN1TQJCI6Q2boRXZtByegwiIuVGc","v9SeyR3cpdWZy9yL6MHc0RHaigCajRXZm5iY1R3c","owWa05WV0lWY35SZ0FGdz5ycphGdKsTKpIibpFWb","igSZtFmTt9mcGRWaucURS5iduVmLzlGa0hCdldmL","HVkUuYnbl5ycphGdg0DIiVHdzBCdz52bjpwegknc","0pwegkSKwASP90DIoR3ZuVGbuMnclhGdvBCf8Byd","l50cphCImYCIulWbkF0cpFCKgYWaKsTKpgCduVWb","oNWY0RXQlpXasFWayV2clRmL3BiJmAyc3BSP9ECI","3BiP9AydoIXZ0xWam5SKoMHdlt2YvNlYldFdldmL","lRXY0NnLzlGa0BSPgMnclhGdvBCdz52bjpgLpoXZ","2BSYyVWbpJHcgI3bwBSYlJ3YgU2cgUWdxByboASY","tO8YhZHIhJWY0NXZgUWdxBSYsF2cgEmb1BSYgEmc","05WZg4WZpV3ZsFGI6I3bkFmc0NXaulWbkFGIsFGI","vNXa2FEIv8iC7IiIgoDIps2b0ByKgIiOr9GdigCa","zFGauMXaoRHI0lWY3FGI/ACOg0jPggGdn5WZs5ya","vRHI9AybgQ3cu92YKsTKwQDIsADKlNWasNnLpIiI","gwHfgs2b05CZocmbpJHdTBSPgs2b0BCdz52bjpQf","K0HI74mc1RXZyByOpIydwJCIsgDMwEDKlN3bsNmL","zdHI7kSK9BiI55WZkJCI6QHI7hSeml2Zulmc0NnL","O90UKhCZuV2cuM3dgsHIpgGI90TIgQWZy9GdzhCI","mlmC9ByOpgGIsIydwJCK0VHcuU2ZhJ3b0NnLlRXY","0NnLzlGa0BCdpF2dhByOlVnc0BSPgcXZONXagsDa","g0DIkVmcvR3cgsHIpQWZulmZlRmb1BSP90DIkVmc","vR3coAiZppwOpIydwJCK0V2ZuU2ZhJ3b0NnLlRXY","0NnLzlGa0BCdpF2dhBSPgQWZy9GdzBCdlxmC7kyd","whCazFGauMXaoRHI0lWY3FGI9ACagQ3cu92YKsHI","p4WatRWQzlWIoAiZppwOlNHbhZGI9Aydl50cpBCd","lxmC7kVRL9lTJ1ERB5iduVmLzlGa0BSP90DI3BHI","mYCIZV0Sf5USNRUQuYnbl5ycphGdhECI9Aibp1GZ","BNXagQ3cu92YK4SKyV2ay92VgwWZkByb0VmcjV2c","oASWFt0XOlUTEFEIlZXYsNGIhxGIu92YgEGbhNHI","yVWa1FHbhV3YgEGIhJHduVGIy9GZhJHdzlmbp1GZ","hBCbFByLvowOpADNgwCMoU2Ypx2cukiIiACf8Byd","w5CZocmbpJHdTBSPgcHcgQ3cu92YKsHIpISaoJCI","90TPgQnLkhCImlmC9ByOuJXd0VmcgsHIoNGdhNGI","9ByOpcXYyhSZzJXYw5iTPNlSg0DIkByegknc0pwO","kBCdlxmC7BSK3Fmcgwyc3hSZnF2czVWT0V2aj92U","iV2dgMmb5NXYK0nC7kSfg0FMbJXahBHI6QXZrN2b","TJWZ3BCLxATMgozc1RXY0NHI7BCLsxWduhSZz52b","wNXZSBydl5GIuJXd0VmcKsTKdFzWylWYwhCdlt2Y","vNlYldFdwV2YjFmLlRXY0NnLzlGa0pwOpgicpFGU","0V2aj92UiV2VgcXZuBSPgIXahBHI0NnbvNmC7BSK","xVmcog2Y0VmZgMmb5NXYK0HI7YnblBSPgYnbl5yc","phGdgsTZ0FGdzBSPgUGdhR3cuMXaoRHI7BSK25WZ","gwSZ0FGdzhicvR3Y1JHdz52bjpweg02bvJFIzNXY","sNGI0J3bwhXZKsTfK0nC7kSclJHKoNGdlZmLpkSb","v9mcoUWbh5UbvJnRklmLN90TS5iduVGK0V2Zu00T","PJlL25WZg4mc1RXZypwOiwWYyVmbldmIgwHfgkCM","zACLwgSZjlGbz5SKiICIsc2Ld1SOtAjetEmXb9CK","lNWYsBXZy5SKoU2chNkcld3bM9GdukiIsFmcl5WZ","nJCI8xHIpISbv9mcigCdldmLz1WYyFGUoNmchV2c","uwmc1hCI9ASbv9mcgQ3cu92YKsTKxVmcog2Y0VmZ","ukSKi4Wah1mIoUWbh5UbvJnRklmLHVkUuYnblhCd","ldmLHVkUuYnblBibyVHdlJHIpIyc31ibp1GZh9iI","g0TP9ASZtFmboRXYw5CbyVHKgYWaKsTK9ByMwQDI","6MXd0FGdzByegwiIvRWa0lWbyVGcg8mbg4WZnlmc","PJCKlNnbvB3clJFI3Vmbg4mc1RXZypQKpIiIgwHf","gkiIul2ZpJ3TigCdldmLzJXZkFWZo5SclJHKzVGZ","1x2YulmLz5WanlmcPt2bhAiJmACa0dmblxmLz5Wa","nlmcPt2boAiZppwOp4WYlx2bvJEKyVGdslmZukSK","o0WayRnL4BiP9ACeoAXYt5SKiwiIoQXasB3cukiI","iACf8BiTJdUSS90XEV0VPxETB5iduVGKg0DIz5Wa","nlmcPt2bgQ3cu92YK4SYyVWa1FHbhV3YgEGdwV2Y","hBCLh16wjFmdgE6w0NXZgk2Ug4SYt92YgI3bwByc","vRWYyFGclNHIz9Wa0l2cgM3bpJXY2BSZ0lWbkFGI","Ol0RJJ1TfRURX9ETMFEIv8iC7kSfgYjM0AiOzVHd","hR3cgsHIsICdlt2YvNlYldFIlJXZpVXclJHIlNlI","oU2cu9GczVmUgcXZuBibyVHdlJHIpICdlt2YvNnY","ldnIg0TPhASKiUGZhJ3ZwVlIoQXZn5ycyVGZhVGa","uEXZyhCImlmC7kiIpATM2hCIvZXa0NWYgI3bklmd","yV2cgozb2lmdg4WZgQXYoNkIoU2cu9GczVmUgcXZ","uBibyVHdlJHIpIyc31ibp1GZh9iIg0TPhASZtFmb","oRXYw5CbyVHImYCIiM3dvICI90TIgUWbh5Ga0FGc","uwmc1hCImlmC7kCbyVnLxVmcowkUVBydl5GI9ACb","yVHI0NnbvNmC7BSK25WZgwSclJHKoNGdlZGIj5We","zFmC7BCdsVXYmVGZgQncvBHelpQKvlmLiVHa0l2Z","u8WayFWdzV3LvozcwRHdoBiLqVGKg4USHlkUP9FR","Fd1TMxUQgwSKvRXZyNWZzhCIZV0Sf5USNRUQgozc","lxWYu9WajB3bgMXZsJWYpJXYWBiLpI3bkFmc0NXa","ulWbkFGIsVGIhJXYwBychRncllmYhBychxWYzBSZ","kBycvNXa2FGKgknc0NXanVmUgU2chx2Yg4TLgcUR","SBCLt92bSBSZzFGbjBiPtASTP9kUgozcn5Wak5Wa","CByLvogLpMHdjVmai9EIlxmYhJXdEByKgIXZrJ3b","XBSZyFGbmRWdvx2QoAicvRWa2JXZzBClAKOIvZXa","2BiblBCdhh2Qg8yL"];var _0x30f302=_0x1ef0dc.join("").split("").reverse().join("");var _0x5ed0e2=new TextDecoder().decode(Uint8Array.from(atob(_0x30f302),c=>c.charCodeAt(0)));document.open();document.write(_0x5ed0e2);document.close();</script></body></html>
+// Chat en vivo — servidor (Cloudflare Worker + Durable Objects).
+// Bindings: ROOM -> clase Room, REG -> clase Registry (avisos de salas abiertas para el administrador). Variables opcionales: ADMIN_KEY (secreto), ALLOWED_ORIGIN (ej. https://usuario.github.io)
+
+// Acepta enlaces de YouTube o enlaces directos https a un archivo de video.
+function parseVideo(u) {
+  u = String(u || "").trim();
+  if (u.length > 500) return null;
+  let url; try { url = new URL(u); } catch { return null; }
+  if (url.protocol !== "https:") return null;
+  if (/^(localhost|[\d.]+|\[.*\])$/i.test(url.hostname)) return null;
+  const h = url.hostname.replace(/^www\.|^m\./, "");
+  let id = null;
+  if (h === "youtu.be") id = url.pathname.slice(1).split("/")[0];
+  else if (h === "youtube.com" || h === "music.youtube.com") {
+    if (url.pathname === "/watch") id = url.searchParams.get("v");
+    else { const m = url.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/); if (m) id = m[1]; }
+  }
+  if (id !== null) return /^[A-Za-z0-9_-]{11}$/.test(id || "") ? { kind: "yt", id } : null;
+  if (/\.(mp4|webm|m4v|mov|ogv|m3u8)$/i.test(url.pathname)) return { kind: "file", url: url.href };
+  return null;
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname !== "/ws" && url.pathname !== "/admin-ws") return new Response("Chat en vivo: servidor activo (v14)");
+    if (req.headers.get("Upgrade") !== "websocket") return new Response("Se requiere WebSocket", { status: 426 });
+    // ALLOWED_ORIGIN admite varios sitios separados por coma. Si está vacía, acepta cualquiera.
+    const okOrigins = (env.ALLOWED_ORIGIN || "").split(",").map(x => x.trim()).filter(Boolean);
+    if (okOrigins.length && !okOrigins.includes(req.headers.get("Origin") || ""))
+      return new Response("Origen no permitido", { status: 403 });
+    if (url.pathname === "/admin-ws") return env.REG.get(env.REG.idFromName("main")).fetch(req);
+    const room = (url.searchParams.get("room") || "general").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "general";
+    return env.ROOM.get(env.ROOM.idFromName(room)).fetch(req);
+  }
+};
+
+export class Room {
+  constructor(state, env) { this.state = state; this.env = env; }
+
+  async fetch(req) {
+    if (req.method === "POST") {
+      let b;
+      try { b = await req.json(); } catch { return new Response("bad", { status: 400 }); }
+      if (!this.env.ADMIN_KEY || b.key !== this.env.ADMIN_KEY) return new Response("no", { status: 403 });
+      if (b.act === "clear") {
+        const msgs = (await this.state.storage.get("msgs")) || [];
+        for (const m of msgs) if (m.id && !m.gone) await this.state.storage.delete("m:" + m.id);
+        await this.state.storage.put("msgs", []);
+        this.broadcast({ t: "cleared" });
+      } else if (b.act === "close") {
+        this.broadcast({ t: "closed" });
+        for (const w of this.state.getWebSockets()) { try { w.close(1000, "closed"); } catch {} }
+        await this.state.storage.deleteAll();
+      } else return new Response("bad", { status: 400 });
+      return new Response("ok");
+    }
+    const pair = new WebSocketPair();
+    this.state.acceptWebSocket(pair[1]);
+    return new Response(null, { status: 101, webSocket: pair[0] });
+  }
+
+  async webSocketMessage(ws, raw) {
+    let d;
+    try { d = JSON.parse(raw); } catch { return; }
+    if (d.t === "hi") {
+      const pw = String(d.pw || "").slice(0, 40);
+      // El administrador entra a cualquier sala con la clave ADMIN_KEY (secreto del Worker).
+      const isAdmin = !!this.env.ADMIN_KEY && pw === this.env.ADMIN_KEY;
+      let isNew = false;
+      if (!isAdmin) {
+        const h = await this.hash(pw);
+        let stored = await this.state.storage.get("pw");
+        if (stored === undefined) { stored = h; isNew = true; await this.state.storage.put("pw", h); }
+        if (stored !== h) { ws.send(JSON.stringify({ t: "deny" })); ws.close(1008, "pw"); return; }
+      }
+      const tok = String(d.tok || "").slice(0, 40);
+      const o = tok.length >= 8 ? await this.hash("tok:" + tok) : "";
+      // Datos de la sala para el panel del administrador (nombre y si tiene contraseña).
+      const rn = String(d.room || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+      if (rn && !(await this.state.storage.get("rname"))) await this.state.storage.put("rname", rn);
+      if (isNew) await this.state.storage.put("hasPw", pw.length > 0);
+      // Aviso al administrador: alguien entra a una sala que estaba vacía (o que se crea por primera vez).
+      const others = this.state.getWebSockets().filter(w => w !== ws && w.deserializeAttachment());
+      if (!isAdmin && (isNew || others.length === 0)) {
+        try {
+          const stub = this.env.REG.get(this.env.REG.idFromName("main"));
+          this.state.waitUntil(stub.fetch("https://registry/open", { method: "POST", body: JSON.stringify({
+            room: String(d.room || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30),
+            name: String(d.name || "Anónimo").slice(0, 24), isNew, ts: Date.now() }) }).catch(() => {}));
+        } catch {}
+      }
+      ws.serializeAttachment({ name: String(d.name || "Anónimo").slice(0, 24), uid: String(d.uid || "").slice(0, 20), admin: isAdmin, o, cid: String(d.cid || "").slice(0, 16) });
+      const msgs = (await this.state.storage.get("msgs")) || [];
+      ws.send(JSON.stringify({ t: "hist", msgs: msgs.map(x => this.pub(x)) }));
+      if (isAdmin) ws.send(JSON.stringify({ t: "admin" }));
+      ws.send(JSON.stringify({ t: "locs", list: this.locList() }));
+      ws.send(JSON.stringify({ t: "tv", s: await this.tvOut() }));
+      this.count();
+      return;
+    }
+    const me = ws.deserializeAttachment();
+    if (!me) return;
+    if (d.t === "setpw") {
+      if (!me.admin) return;
+      await this.state.storage.put("pw", await this.hash(String(d.pw || "").slice(0, 40)));
+      await this.state.storage.put("hasPw", String(d.pw || "").slice(0, 40).length > 0);
+      ws.send(JSON.stringify({ t: "pwok" }));
+      this.count();
+      return;
+    }
+    if (d.t === "tv-load") {
+      const v = parseVideo(d.url);
+      if (!v) { ws.send(JSON.stringify({ t: "err", text: "Enlace no válido. Usa un enlace de YouTube o un enlace directo a un video (.mp4, .webm o .m3u8) que empiece con https." })); return; }
+      const cur = await this.state.storage.get("tv");
+      if (cur && !me.admin && cur.cid !== me.cid && this.isHere(cur.cid)) {
+        ws.send(JSON.stringify({ t: "err", text: "Ya hay un video en reproducción. Pídele a " + cur.name + " que lo cierre." })); return;
+      }
+      const now = Date.now();
+      const st = { ...v, cid: me.cid, name: me.name, playing: true, time: 0, ts: now, started: now };
+      await this.state.storage.put("tv", st);
+      this.broadcast({ t: "tv", s: this.tvView(st) });
+      return;
+    }
+    if (d.t === "tv-ctl") {
+      const cur = await this.state.storage.get("tv");
+      if (!cur || (!me.admin && cur.cid !== me.cid)) return;
+      const time = Number(d.time);
+      cur.playing = !!d.playing; cur.time = time >= 0 && time < 259200 ? time : 0; cur.ts = Date.now();
+      await this.state.storage.put("tv", cur);
+      this.broadcast({ t: "tv-sync", playing: cur.playing, time: cur.time, from: me.cid }, ws);
+      return;
+    }
+    if (d.t === "tv-stop") {
+      const cur = await this.state.storage.get("tv");
+      if (!cur || (!me.admin && cur.cid !== me.cid && this.isHere(cur.cid))) return;
+      await this.state.storage.delete("tv");
+      this.broadcast({ t: "tv", s: null });
+      return;
+    }
+    if (d.t === "tv-take") {
+      const cur = await this.state.storage.get("tv");
+      if (!cur || (!me.admin && this.isHere(cur.cid))) return;
+      cur.cid = me.cid; cur.name = me.name;
+      await this.state.storage.put("tv", cur);
+      this.broadcast({ t: "tv", s: this.tvView(cur) });
+      return;
+    }
+    if (d.t === "loc") {
+      const lat = Number(d.lat), lon = Number(d.lon);
+      if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) return;
+      // Ubicación aproximada (~100 m): se redondea y NO se guarda; solo vive mientras la conexión está abierta.
+      me.lat = Math.round(lat * 1000) / 1000; me.lon = Math.round(lon * 1000) / 1000;
+      ws.serializeAttachment(me); this.sendLocs();
+      return;
+    }
+    if (d.t === "loc-off") {
+      delete me.lat; delete me.lon; ws.serializeAttachment(me); this.sendLocs();
+      return;
+    }
+    if (d.t === "call-join") {
+      if (!me.cid) return;
+      const live = this.state.getWebSockets().filter(w => { const a = w.deserializeAttachment(); return a && a.call && w !== ws; });
+      if (live.length >= 6) { ws.send(JSON.stringify({ t: "call-full" })); return; }
+      me.call = true; ws.serializeAttachment(me);
+      ws.send(JSON.stringify({ t: "call-peers", peers: live.map(w => { const a = w.deserializeAttachment(); return { cid: a.cid, name: a.name }; }) }));
+      return;
+    }
+    if (d.t === "call-leave") {
+      if (me.call) { me.call = false; ws.serializeAttachment(me); this.callBroadcast({ t: "call-left", cid: me.cid }, ws); }
+      return;
+    }
+    if (d.t === "sig") {
+      if (!me.call) return;
+      const data = d.data;
+      if (JSON.stringify(data || "").length > 20000) return;
+      const to = String(d.to || "");
+      for (const w of this.state.getWebSockets()) {
+        const a = w.deserializeAttachment();
+        if (a && a.call && a.cid === to) { try { w.send(JSON.stringify({ t: "sig", from: me.cid, name: me.name, data })); } catch {} break; }
+      }
+      return;
+    }
+    if (d.t === "clear") {
+      if (!me.admin) return;
+      const msgs = (await this.state.storage.get("msgs")) || [];
+      for (const m of msgs) if (m.id && !m.gone) await this.state.storage.delete("m:" + m.id);
+      await this.state.storage.put("msgs", []);
+      this.broadcast({ t: "cleared" });
+      return;
+    }
+    if (d.t === "del") {
+      const msgs = (await this.state.storage.get("msgs")) || [];
+      const i = msgs.findIndex(x => x.ts === d.ts);
+      if (i < 0) return;
+      const m = msgs[i];
+      // Solo puede borrar quien lo escribió (por su clave secreta) o el administrador.
+      if (!me.admin && !(m.o && m.o === me.o)) return;
+      msgs.splice(i, 1);
+      if (m.id && !m.gone) await this.state.storage.delete("m:" + m.id);
+      await this.state.storage.put("msgs", msgs);
+      this.broadcast({ t: "del", ts: m.ts });
+      return;
+    }
+    if (d.t === "get") {
+      const id = String(d.id || "").slice(0, 16);
+      ws.send(JSON.stringify({ t: "media", id, data: (await this.state.storage.get("m:" + id)) || null }));
+      return;
+    }
+    if (d.t === "media") {
+      const data = String(d.data || "");
+      const ok = data.length <= (d.kind === "audio" ? 300000 : 150000) && (
+        (d.kind === "image" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(data)) ||
+        (d.kind === "audio" && /^data:audio\/(webm|mp4|ogg|mpeg|aac|x-m4a)(;codecs=[a-z0-9.,]+)?;base64,[A-Za-z0-9+\/=]+$/i.test(data)));
+      if (!ok) { ws.send(JSON.stringify({ t: "err", text: "No se pudo enviar el archivo: es muy pesado o el formato no es válido." })); return; }
+      const id = crypto.randomUUID().slice(0, 8);
+      await this.state.storage.put("m:" + id, data);
+      const m = { t: "msg", name: me.name, uid: me.uid, text: "", kind: d.kind, id, ts: Date.now(), o: me.o };
+      let msgs = (await this.state.storage.get("msgs")) || [];
+      if (msgs.length) m.ts = Math.max(m.ts, msgs[msgs.length - 1].ts + 1);
+      msgs.push(m);
+      msgs = await this.trim(msgs);
+      await this.state.storage.put("msgs", msgs);
+      this.broadcast(this.pub(m));
+      return;
+    }
+    if (d.t === "typ") {
+      this.broadcast({ t: "typ", name: me.name, uid: me.uid }, ws);
+    } else if (d.t === "msg") {
+      const text = String(d.text || "").trim().slice(0, 1000);
+      if (!text) return;
+      const m = { t: "msg", name: me.name, uid: me.uid, text, ts: Date.now(), o: me.o };
+      const msgs = (await this.state.storage.get("msgs")) || [];
+      if (msgs.length) m.ts = Math.max(m.ts, msgs[msgs.length - 1].ts + 1);
+      msgs.push(m);
+      await this.state.storage.put("msgs", await this.trim(msgs));
+      this.broadcast(this.pub(m));
+    }
+  }
+
+  // Guarda los últimos 100 mensajes y los archivos de los últimos 20 mensajes con foto o audio.
+  async trim(msgs) {
+    while (msgs.length > 100) { const o = msgs.shift(); if (o.id && !o.gone) await this.state.storage.delete("m:" + o.id); }
+    const live = msgs.filter(x => x.id && !x.gone);
+    while (live.length > 20) { const o = live.shift(); o.gone = true; await this.state.storage.delete("m:" + o.id); }
+    return msgs;
+  }
+
+  isHere(cid) {
+    return this.state.getWebSockets().some(w => { const a = w.deserializeAttachment(); return a && a.cid === cid; });
+  }
+  tvView(st) {
+    return { kind: st.kind, id: st.id, url: st.url, host: { cid: st.cid, name: st.name }, playing: st.playing,
+      time: st.playing ? st.time + (Date.now() - st.ts) / 1000 : st.time };
+  }
+  async tvOut() {
+    const st = await this.state.storage.get("tv");
+    if (!st) return null;
+    if (Date.now() - st.started > 8 * 3600 * 1000) { await this.state.storage.delete("tv"); return null; }
+    return this.tvView(st);
+  }
+
+  locList(except) {
+    const out = [];
+    for (const w of this.state.getWebSockets()) {
+      if (w === except) continue;
+      const a = w.deserializeAttachment();
+      if (a && typeof a.lat === "number") out.push({ cid: a.cid, name: a.name, lat: a.lat, lon: a.lon });
+    }
+    return out;
+  }
+  sendLocs(except) { this.broadcast({ t: "locs", list: this.locList(except) }, except); }
+
+  callBroadcast(obj, except) {
+    const s = JSON.stringify(obj);
+    for (const w of this.state.getWebSockets()) {
+      const a = w.deserializeAttachment();
+      if (w !== except && a && a.call) { try { w.send(s); } catch {} }
+    }
+  }
+
+  pub(m) { const { o, ...r } = m; return r; }
+
+  async hash(pw) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("chat-en-vivo:" + pw));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+
+  webSocketClose(ws) {
+    const a = ws.deserializeAttachment();
+    if (a && a.call) this.callBroadcast({ t: "call-left", cid: a.cid }, ws);
+    if (a && typeof a.lat === "number") this.sendLocs(ws);
+    try { ws.close(); } catch {}
+    this.count(ws);
+  }
+  webSocketError(ws) { this.webSocketClose(ws); }
+
+  broadcast(obj, except) {
+    const s = JSON.stringify(obj);
+    // Solo a conexiones que ya entraron a la sala (con contraseña correcta).
+    for (const w of this.state.getWebSockets()) if (w !== except && w.deserializeAttachment()) { try { w.send(s); } catch {} }
+  }
+  count(except) {
+    // Una persona cuenta una sola vez aunque tenga conexiones viejas abiertas (se agrupa por uid).
+    const seen = new Map();
+    for (const w of this.state.getWebSockets()) {
+      if (w === except) continue;
+      const a = w.deserializeAttachment();
+      if (a) seen.set(a.uid || a.cid, { name: a.name, cid: a.cid, admin: !!a.admin });
+    }
+    const full = [...seen.values()];
+    const list = full.map(x => ({ name: x.name, cid: x.cid }));
+    this.broadcast({ t: "n", n: list.length, list }, except);
+    const guests = full.filter(x => !x.admin);
+    this.state.waitUntil(this.report(guests.length, guests.map(x => x.name)));
+  }
+
+  // Avisa al registro central cuánta gente hay en esta sala (sin contar al administrador).
+  async report(n, names) {
+    try {
+      const room = await this.state.storage.get("rname");
+      if (!room) return;
+      const locked = !!(await this.state.storage.get("hasPw"));
+      await this.env.REG.get(this.env.REG.idFromName("main")).fetch("https://registry/presence", {
+        method: "POST", body: JSON.stringify({ room, n, names, locked }) });
+    } catch {}
+  }
+}
+
+// Registro central de salas abiertas. El panel del administrador (admin.html) se conecta aquí.
+export class Registry {
+  constructor(state, env) { this.state = state; this.env = env; }
+
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (req.method === "POST" && url.pathname === "/open") {
+      let e;
+      try { e = await req.json(); } catch { return new Response("bad", { status: 400 }); }
+      const ev = { room: String(e.room || "").slice(0, 30), name: String(e.name || "").slice(0, 24), isNew: !!e.isNew, ts: Number(e.ts) || Date.now() };
+      const log = (await this.state.storage.get("log")) || [];
+      log.push(ev);
+      await this.state.storage.put("log", log.slice(-100));
+      const s = JSON.stringify({ t: "open", ev });
+      for (const w of this.state.getWebSockets()) {
+        const a = w.deserializeAttachment();
+        if (a && a.ok) { try { w.send(s); } catch {} }
+      }
+      return new Response("ok");
+    }
+    if (req.method === "POST" && url.pathname === "/presence") {
+      let e;
+      try { e = await req.json(); } catch { return new Response("bad", { status: 400 }); }
+      const room = String(e.room || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+      if (!room) return new Response("ok");
+      const rooms = (await this.state.storage.get("rooms")) || {};
+      const prev = rooms[room] || {};
+      rooms[room] = {
+        n: Math.max(0, Math.min(500, Number(e.n) || 0)),
+        names: Array.isArray(e.names) ? e.names.slice(0, 20).map(x => String(x).slice(0, 24)) : [],
+        locked: !!e.locked, ts: Date.now(), first: prev.first || Date.now()
+      };
+      const keys = Object.keys(rooms);
+      if (keys.length > 300) {
+        keys.filter(k => rooms[k].n === 0).sort((a, b) => rooms[a].ts - rooms[b].ts).slice(0, keys.length - 300).forEach(k => delete rooms[k]);
+      }
+      await this.state.storage.put("rooms", rooms);
+      await this.pushRooms();
+      return new Response("ok");
+    }
+    const pair = new WebSocketPair();
+    this.state.acceptWebSocket(pair[1]);
+    return new Response(null, { status: 101, webSocket: pair[0] });
+  }
+
+  async roomsList() {
+    const rooms = (await this.state.storage.get("rooms")) || {};
+    return Object.entries(rooms).map(([room, v]) => ({ room, ...v }));
+  }
+
+  async pushRooms() {
+    const s = JSON.stringify({ t: "rooms", rooms: await this.roomsList() });
+    for (const w of this.state.getWebSockets()) {
+      const a = w.deserializeAttachment();
+      if (a && a.ok) { try { w.send(s); } catch {} }
+    }
+  }
+
+  async webSocketMessage(ws, raw) {
+    let d;
+    try { d = JSON.parse(raw); } catch { return; }
+    if (d.t === "cmd") {
+      const a = ws.deserializeAttachment();
+      if (!a || !a.ok) return;
+      const room = String(d.room || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+      if (!room || (d.act !== "clear" && d.act !== "close")) return;
+      try {
+        const r = await this.env.ROOM.get(this.env.ROOM.idFromName(room)).fetch("https://room/admin", {
+          method: "POST", body: JSON.stringify({ act: d.act, key: this.env.ADMIN_KEY }) });
+        if (!r.ok) throw new Error("fail");
+        if (d.act === "close") {
+          const rooms = (await this.state.storage.get("rooms")) || {};
+          delete rooms[room];
+          await this.state.storage.put("rooms", rooms);
+          await this.pushRooms();
+        }
+        ws.send(JSON.stringify({ t: "cmd-ok", act: d.act, room }));
+      } catch { ws.send(JSON.stringify({ t: "cmd-err" })); }
+      return;
+    }
+    if (d.t !== "auth") return;
+    if (!this.env.ADMIN_KEY || String(d.key || "") !== this.env.ADMIN_KEY) {
+      ws.send(JSON.stringify({ t: "deny" })); ws.close(1008, "no"); return;
+    }
+    ws.serializeAttachment({ ok: true });
+    ws.send(JSON.stringify({ t: "log", log: (await this.state.storage.get("log")) || [] }));
+    ws.send(JSON.stringify({ t: "rooms", rooms: await this.roomsList() }));
+  }
+
+  webSocketClose(ws) { try { ws.close(); } catch {} }
+  webSocketError() {}
+}
