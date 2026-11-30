@@ -72,7 +72,7 @@ li small{display:block;color:var(--mu)}
 var WS_URL="wss://lc-sala-de-chat.paragugliar.workers.dev/admin-ws";
 var $=function(i){return document.getElementById(i)};
 function st(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-var rooms=[],ws,key="",retry=0,stop=false,mute=st("adm_mute")==="1",actx=null,lastSeen=Number(st("adm_seen"))||0,log=[];
+var authed=false,ct=null,rooms=[],ws,key="",retry=0,stop=false,mute=st("adm_mute")==="1",actx=null,lastSeen=Number(st("adm_seen"))||0,log=[];
 
 function unlock(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
 function tone(f,t0,d){var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+t0;o.type="sine";o.frequency.value=f;
@@ -125,24 +125,28 @@ function renderRooms(){
 function markSeen(){if(log.length){lastSeen=log[log.length-1].ts;st("adm_seen",String(lastSeen))}}
 
 function connect(){
+  authed=false;clearTimeout(ct);
+  ct=setTimeout(function(){if(!authed)$("err").textContent="El servidor no respondió. Revisa que el Worker esté en la versión v14 y que exista el almacén REG."},7000);
   ws=new WebSocket(WS_URL);
   ws.onopen=function(){retry=0;ws.send(JSON.stringify({t:"auth",key:key}))};
   ws.onmessage=function(e){
     var d;try{d=JSON.parse(e.data)}catch(x){return}
-    if(d.t==="deny"){stop=true;st("adm_key",null);$("panel").style.display="none";$("login").style.display="flex";$("err").textContent="Clave incorrecta.";return}
-    if(d.t==="log"){log=Array.isArray(d.log)?d.log:[];$("login").style.display="none";$("panel").style.display="flex";$("st").textContent="🟢 En línea";render()}
+    if(d.t==="deny"){clearTimeout(ct);stop=true;st("adm_key",null);$("panel").style.display="none";$("login").style.display="flex";$("err").textContent="Clave incorrecta.";return}
+    if(d.t==="log"){authed=true;clearTimeout(ct);$("err").textContent="";log=Array.isArray(d.log)?d.log:[];$("login").style.display="none";$("panel").style.display="flex";$("st").textContent="🟢 En línea";render()}
     else if(d.t==="cmd-ok"){alert(d.act==="close"?"Sala cerrada y borrada.":"Mensajes vaciados.")}
     else if(d.t==="cmd-err"){alert("No se pudo completar la acción. Intenta de nuevo.")}
     else if(d.t==="rooms"){rooms=Array.isArray(d.rooms)?d.rooms:[];renderRooms()}
     else if(d.t==="open"&&d.ev){log.push(d.ev);if(log.length>100)log.shift();render();beep();if(navigator.vibrate)navigator.vibrate(200);document.title="(•) Panel del administrador"}
   };
-  ws.onclose=function(){if(stop)return;$("st").textContent="🟠 Reconectando…";setTimeout(connect,Math.min(1000*(++retry),8000))};
+  ws.onclose=function(){if(stop)return;
+    if(!authed){$("err").textContent="No se pudo conectar con el servidor. Revisa que el Worker esté actualizado (v14) y que exista el almacén REG.";if(retry>=3){stop=true;return}}
+    $("st").textContent="🟠 Reconectando…";setTimeout(connect,Math.min(1000*(++retry),8000))};
 }
 function start(){stop=false;if(ws){try{ws.onclose=null;ws.close()}catch(e){}}connect()}
 
 $("go").onclick=function(){
   unlock();key=$("key").value;if(!key)return $("err").textContent="Escribe tu clave.";
-  $("err").textContent="";st("adm_key",$("rem").checked?key:null);start();
+  $("err").textContent="Conectando…";st("adm_key",$("rem").checked?key:null);start();
 };
 $("key").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
 $("snd").textContent=mute?"🔕":"🔔";
